@@ -12,7 +12,7 @@
   header { background:var(--teal); color:#fff; padding:12px 16px; display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; }
   header h1 { font-size:17px; margin:0; flex:1; min-width:0; }
   header a { color:#fff; font-size:13px; }
-  .wrap { max-width:900px; margin:0 auto; padding:12px; }
+  .wrap { max-width:900px; margin:0 auto; padding:12px 12px 80px; }
   .bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px; }
   .bar button { font:inherit; font-size:13px; padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:#fff; cursor:pointer; }
   .bar button.on { background:var(--teal); color:#fff; border-color:var(--teal); }
@@ -77,6 +77,7 @@
   var drafts = {};
   var openConv = {};
   var tickets = [];
+  var lastSig = "";
 
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]; }); }
   function cls(s) { return "s-" + String(s).replace(/\s+/g, "-"); }
@@ -116,6 +117,9 @@
 
   function refresh() {
     return fetch("/api/tickets", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+      var sig = JSON.stringify(d);
+      if (sig === lastSig) return;   // nothing changed: don't redraw
+      lastSig = sig;
       tickets = d.tickets || [];
       var urgent = tickets.filter(function (t) { return t.status === "urgent"; }).length;
       var needs = tickets.filter(function (t) { return t.status === "needs human"; }).length;
