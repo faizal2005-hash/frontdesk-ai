@@ -1,5 +1,4 @@
-[index.html.html](https://github.com/user-attachments/files/35884949/index.html.html)
-[staff.html.html](https://github.com/user-attachments/files/35884943/staff.html.html)
+
 # FrontDesk AI — Pearl Smile Dental Clinic, Banjara Hills
 
 Patient chat at `/`, staff ticket desk at `/staff`. Answers come only from the clinic file. Hard questions go to a human.
